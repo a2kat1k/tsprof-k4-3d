@@ -27,7 +27,7 @@ main{height:calc(100dvh - 75px);display:grid;grid-template-columns:minmax(0,1fr)
 #stage:before{content:"";position:absolute;inset:0;opacity:.43;background-image:radial-gradient(#a7b7c9 .82px,transparent 1px);background-size:24px 24px;mask-image:radial-gradient(ellipse at 48% 42%,transparent 28%,black 88%)}
 #stage:fullscreen,#stage.expand{position:fixed;inset:0;height:100dvh;width:100vw;z-index:100;background-color:#f3f6fa}
 #model{position:absolute;inset:0;width:100%;height:100%;display:block;outline:none;cursor:grab;touch-action:none}
-#model:active{cursor:grabbing}#model.picking{cursor:crosshair}
+#model:active{cursor:grabbing}
 #marks{position:absolute;inset:0;pointer-events:none;width:100%;height:100%;font:600 .91rem "Segoe UI",sans-serif}
 .toolbar{position:absolute;display:flex;gap:2px;padding:4px;background:#ffffffed;border:1px solid #d5dfe6;box-shadow:0 2px 6px #2135460a;border-radius:12px}
 .toolbar button{display:flex;justify-content:center;align-items:center;border-radius:8px;font-size:.91rem;gap:7px;min-height:34px;color:#435465;padding:0 14px}
@@ -83,12 +83,10 @@ aside a{color:var(--teal);font-size:.9rem;font-weight:560;text-decoration:underl
 @media(max-height:530px) and (orientation:landscape){#stage{min-height:352px}#views{top:8px}#tools{bottom:8px}header{height:57px}main{height:calc(100dvh - 57px)}}
 #model.on-frame{cursor:ns-resize}#model.turning{cursor:grabbing}
 #turnTools{top:21px;right:20px}
-#turnTools #flip{padding:0 12px;background:var(--teal);color:white}
-#turnTools #flip:hover{background:#065b55}
-#turnTools #flip.moving{background:#154a49}
-#turnTools #flip:disabled:not(.moving){opacity:.45}
-#turnTools #sound{padding:0;width:37px}
-#turnTools #sound[aria-pressed=true]{color:var(--teal);background:#edf6f5}
+#tools #flip{padding:0 12px;background:var(--teal);color:white}
+#tools #flip:hover{background:#065b55}
+#tools #flip.moving{background:#154a49}
+#tools #flip:disabled:not(.moving){opacity:.45}
 #angle{font-size:.81rem;font-weight:600;min-width:38px;font-variant-numeric:tabular-nums;text-align:right;border-left:1px solid #ffffff53;padding-left:7px;margin-left:2px}
 #flipTip{position:absolute;white-space:nowrap;bottom:79px;left:50%;transform:translateX(-50%);font-size:.86rem;color:#3f5a69;pointer-events:none;background:#f4f8fbd4;border-radius:7px;padding:3px 9px}
 .colors{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:11px 0 18px}
@@ -102,12 +100,12 @@ aside a{color:var(--teal);font-size:.9rem;font-weight:560;text-decoration:underl
 .colors [data-finish=opal] i{background:linear-gradient(150deg,#b1beeb,#faf2e4 25%,#ced6ee 38%,#30bcfa 46%,#073ea0 58%,#38c5ff 63%,#e0e7fc 72%,#fffdf5 85%,#adc8e2)}
 .colors [data-finish=ruby]{--a:#e2e7eb;--b:#a2afb7;--c:#9e1834}
 @media(min-width:781px) and (max-width:875px){
- #views{left:10px}#views button{padding:0 8px}#turnTools{right:10px}#turnTools #flip{padding:0 8px}#flipTip{font-size:.78rem}
+ #views{left:10px}#views button{padding:0 8px}#turnTools{right:10px}#tools #flip{padding:0 8px}#flipTip{font-size:.78rem}
 }
 @media(max-width:780px){#turnTools{right:12px;top:12px}#flipTip{bottom:64px;font-size:.8rem}}
 @media(max-width:539px){
  #views{left:50%;transform:translateX(-50%)}#turnTools{left:12px;right:auto;top:63px;padding:3px}
- #turnTools #flip{font-size:.81rem;padding:0 9px}#turnTools button{min-height:31px}
+ #tools #flip{font-size:.81rem;padding:0 9px}#turnTools button{min-height:31px}
  #flipTip{font-size:.76rem}
 }
 @media(max-height:610px){#flipTip{display:none}}
@@ -123,9 +121,11 @@ aside a{color:var(--teal);font-size:.9rem;font-weight:560;text-decoration:underl
 #turnTools #knife[aria-pressed=true]{background:#dcefeb;color:#005c56}
 #turnTools #knife svg{width:21px}
 #turnTools button:disabled{cursor:auto}
-#grindTools{position:absolute;bottom:82px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:10px;background:#fdfefef0;border-radius:9px;padding:4px 12px 4px 4px;border:1px solid #d6e1e6;white-space:nowrap;font-size:.84rem;color:#374e5d}
-#demoStroke{height:30px;display:flex;align-items:center;gap:6px;padding:0 11px;color:white;background:var(--teal);border-radius:6px}
-#demoStroke[aria-pressed=true]{background:#203848}
+#grindTools{display:flex;align-items:center}
+#tools #demoStroke{color:#075f5a;background:#def0ee}
+#tools #demoStroke:hover{background:#cbe9e6}
+#tools #demoStroke[aria-pressed=true]{background:#203848;color:white}
+#grindHint{color:var(--teal);font-weight:600}
 #kitPanel{margin-top:15px;background:#f2f7f8;border-radius:10px;padding:12px 13px;font-size:.83rem}
 #kitPanel a{font-size:.89rem;font-weight:650}
 #kitPanel p{font-size:.835rem;margin:3px 0 9px;color:#435a68}
@@ -135,18 +135,28 @@ aside a{color:var(--teal);font-size:.9rem;font-weight:560;text-decoration:underl
 #rail{height:5px;background:#d7e6e7;border-radius:4px;position:relative;margin:9px 0}
 #sliderDot{display:block;position:absolute;top:-3px;left:50%;height:11px;width:11px;border:2px solid white;background:var(--teal);border-radius:50%;transform:translateX(-50%);box-shadow:0 0 0 1px #18857b}
 #model.stroking{cursor:grabbing}
-@container (max-width:720px){
- #views{left:50%;transform:translateX(-50%);top:10px}
- #turnTools{top:60px;left:50%;right:auto;transform:translateX(-50%);padding:3px;white-space:nowrap}
+@container (max-width:670px){
+ #views{left:50%;transform:translateX(-50%);top:10px;white-space:nowrap}
+ #turnTools{top:61px;left:12px;right:auto;transform:none;padding:3px;white-space:nowrap}
  #turnTools #knife{font-size:.82rem;padding:0 9px}
- #turnTools #flip{padding:0 8px}
- #grindTools{bottom:65px;font-size:.78rem}
+ #tools #flip{padding:0 8px}
+ #tools{bottom:12px}
+ #tools button{font-size:.84rem;min-height:36px;padding:0 10px}
+ #tools #flip{padding:0 10px}
 }
-@container (max-width:410px){
- #turnTools #knife{padding:0 7px;gap:5px}
+@container (max-width:450px){
+ #views:has(#workView:not([hidden])) [data-v="front"]{display:none}
+ #views button{padding:0 8px;font-size:.83rem;white-space:nowrap}
+ #tools button,#tools #flip{padding:0 8px;gap:5px;font-size:.81rem}
+ #tools #reset{width:34px;padding:0}
+ #angle{font-size:.77rem;min-width:32px;padding-left:5px}
+}
+@container (max-width:399px){
+ #tools #flip svg{display:none}
+ #tools button,#tools #flip{padding:0 6px;font-size:.78rem;gap:3px}
+}
+@container (max-width:349px){
  #turnTools #knife svg{display:none}
- #turnTools #flip{font-size:.81rem}
- #grindTools{padding-right:7px;gap:6px;font-size:.75rem}
- #demoStroke{padding:0 7px}
+ #tools:has(#grindTools:not([hidden])) #angle{display:none}
+ #views button{padding:0 6px}
 }
-@container (max-width:340px){#grindHint{display:none}#turnTools #flip svg{display:none}}
