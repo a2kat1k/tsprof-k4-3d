@@ -276,6 +276,11 @@ aside>#coach{position:sticky;top:0;z-index:3}
 #profileBand{margin:5px 0 12px;height:6px}
 #profileBand i{height:100%;background:#dee7ea;flex:1;border-radius:2px}
 #profileBand i.focused{box-shadow:0 1px 0 1px #172e3c}
+#profileBand.fine{height:10px}
+#fineLegend{display:flex;gap:10px;align-items:center;font-size:.77rem;color:#4c6573;padding:10px 0;margin-bottom:12px;border-bottom:1px solid #e2e9ec}
+#fineLegend b{margin-right:auto;color:#183442}
+#fineLegend span::before{content:"";display:inline-block;width:8px;height:8px;margin-right:4px;border-radius:50%;background:#ed972b}
+#fineLegend span:last-child::before{background:#08796d}
 #topThree .playScore{width:23px;height:23px}
 #topThree>div{gap:6px}
 #results input{min-height:42px}
