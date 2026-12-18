@@ -249,9 +249,21 @@ aside>#coach{position:sticky;top:0;z-index:3}
 .numbers span+span{border-left:1px solid #cddfdf}
 .numbers b{display:block;color:#065d55;font-size:1.28rem;line-height:1.28;margin-top:2px;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
 #results label{display:block;font-size:.86rem;font-weight:620;margin-bottom:5px}
+.nickLine{display:grid;grid-template-columns:minmax(0,1fr) 76px;gap:8px}
+#confirmName{margin:0;border-radius:9px;font-size:1rem}
+#publishNote{font-size:.86rem;margin:7px 0 0}
+#scoreStatus[data-error="true"]{color:#a33920}
+#noRank{margin-top:10px}
+#player{min-width:0}
+#place{color:#006d61}
+.boardModes{display:flex;gap:4px;background:#edf4f4;padding:4px;border-radius:11px;margin:16px 0 12px}
+.boardModes button{flex:1;min-height:38px;color:#475e6a;font-size:.9rem;font-weight:600;border-radius:8px}
+.boardModes [aria-pressed="true"]{background:#006d62;color:white;box-shadow:0 2px 5px #203a4320}
+#results #neighbors:not(:empty){margin:3px 0 8px}
+#results #neighbors .current span{font-weight:700;color:#005e53}
 #player,#caption{width:100%;font:inherit;font-size:1rem;padding:9px 12px;background:white;border-radius:9px;border:1px solid #b6cad1;outline-color:var(--teal);color:#152734}
 #caption{font-size:.84rem;line-height:1.35;resize:vertical}
-#publishNote,#scoreStatus{margin:5px 0 10px;font-size:.77rem}
+#scoreStatus{margin:7px 0 10px;font-size:.86rem}
 #scoreStatus{color:var(--teal);font-weight:600}
 #allRanks{max-height:52dvh;overflow-y:auto;margin-bottom:12px;scrollbar-width:thin}
 #allRanks>div{padding:9px 8px}
