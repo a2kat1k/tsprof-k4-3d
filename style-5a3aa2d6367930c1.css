@@ -283,16 +283,36 @@ aside>#coach{position:sticky;top:0;z-index:3}
 @container (max-width:670px){#stage #coachText{min-height:73px}#stage #raceStats{gap:0}#stage #coach{row-gap:3px}}.playScore{border-radius:50%;color:#056963;background:#e6f4f1;display:grid;place-items:center;width:26px;height:26px;flex:none}
 .playScore:hover{background:#056963;color:#fff}
 #returnResult,#kitPanel summary{font-size:.8rem;font-weight:600;cursor:pointer;color:#006a5c}
-#edgeWork{margin:-6px 0 10px;font-size:.71rem;color:#586c78}
+#edgeWork{
+ --ready:#006e65;--track:#18384e;--hatch:repeating-linear-gradient(135deg,transparent 0 3px,#fff9 3px 5px);
+ margin:0 0 12px;font-size:.78rem;line-height:1.3;color:#475f6c;
+ container-type:inline-size;width:100%;font-variant-numeric:tabular-nums
+}
 #edgeWork>div{display:flex;align-items:center;justify-content:space-between;gap:2px}
-#profileBand{margin:5px 0 12px;height:6px}
-#profileBand i{height:100%;background:#dee7ea;flex:1;border-radius:2px}
-#profileBand i.focused{box-shadow:0 1px 0 1px #172e3c}
-#profileBand.fine{height:10px}
-#fineLegend{display:flex;gap:10px;align-items:center;font-size:.77rem;color:#4c6573;padding:10px 0;margin-bottom:12px;border-bottom:1px solid #e2e9ec}
-#fineLegend b{margin-right:auto;color:#183442}
-#fineLegend span::before{content:"";display:inline-block;width:8px;height:8px;margin-right:4px;border-radius:50%;background:#ed972b}
-#fineLegend span:last-child::before{background:#08796d}
+#edgeWork b,#gapHint,#stoneKey{display:inline-flex;align-items:center;gap:5px}
+#edgeWork b{font-weight:650;color:var(--ready)}
+#edgeWork b::before,#gapHint::before,#stoneKey::before{content:"";width:10px;height:10px;border-radius:2px;flex:none;background:var(--ready)}
+#profileBand{height:16px;margin:6px 0 10px}
+#profileBand i{height:100%;position:relative;flex:1;border-radius:2px;background:var(--hatch),linear-gradient(to top,#ef8c14 var(--fill),#ffcf81 var(--fill));box-shadow:inset 0 0 0 1px #b7640b}
+#profileBand i[data-step="10"]{height:10px;background:var(--ready);box-shadow:none}
+#profileBand i.focused::after{content:"";position:absolute;top:calc(50% + 10px);left:-1px;right:-1px;background:var(--track);height:3px}
+#profileBand i.focused:first-child::after{left:0}
+#profileBand i.focused:last-child::after{right:0}
+#gapHint{color:#914803;font-weight:600}
+#gapHint::before{background:var(--hatch),#ffa526;box-shadow:inset 0 0 0 1px #b7640b}
+#edgeWork.covered #gapHint{color:var(--ready)}
+#edgeWork.covered #gapHint::before{background:var(--ready);box-shadow:none}
+#stoneKey::before{height:3px;width:16px;background:var(--track)}
+#edgeWork.noContact #stoneKey::before,#stoneKey:empty{display:none}
+@container (max-width:255px){
+ #edgeWork>div{font-size:.71rem}
+ #edgeWork b::before{display:none}
+ #edgeWork.noContact #stoneKey{display:none}
+}
+@container (max-width:210px){
+ #edgeWork .edgeLabels{font-size:.68rem}
+ #edgeWork #stoneKey{display:none}
+}
 #topThree .playScore{width:23px;height:23px}
 #topThree>div{gap:6px}
 #results input{min-height:42px}
@@ -311,11 +331,8 @@ aside>#coach{position:sticky;top:0;z-index:3}
 @media(max-width:400px){#activity svg{display:none}}
 @media(max-height:530px) and (orientation:landscape) and (min-width:781px){main{height:calc(100dvh - 96px)}}
 /* Keep the current face and the contact footprint visible while dragging. */
-#coach #edgeWork{flex:0 0 100%;margin:0;order:-1;color:#365762;font-size:.77rem}
-#coach #edgeWork b{font-weight:650;color:#1c414c}
-#coach #profileBand{height:10px;margin:5px 0 2px;gap:3px}
-#coach #profileBand i{border-radius:3px}
-#coach #profileBand i.focused{box-shadow:0 0 0 1.5px #173743}
+#coach #edgeWork{flex:0 0 100%;margin:0;order:-1}
+#coach #profileBand{margin:4px 0 8px}
 @media(max-width:780px), (max-height:530px) and (orientation:landscape){
  #sidebar header{padding:0 14px;gap:6px;flex:none;height:60px}
  #sidebar header h1{font-size:.95rem}
@@ -332,7 +349,7 @@ aside>#coach{position:sticky;top:0;z-index:3}
  #raceStats{padding-top:4px}
 }
 @media(max-width:780px){
- #stage{height:clamp(322px,calc(100dvh - 183px - env(safe-area-inset-bottom,0px)),720px)}
+ #stage{height:clamp(322px,calc(100dvh - 206px - env(safe-area-inset-bottom,0px)),720px)}
  #sidebar header{flex-wrap:wrap}
 }
 @media(max-height:530px) and (orientation:landscape){
@@ -357,7 +374,7 @@ aside>#coach{position:sticky;top:0;z-index:3}
  #stage>#coach{top:auto;bottom:0;right:0;left:0;width:100%;gap:5px 10px;padding:8px 14px;border-radius:0}
  #stage>#coach #coachFace{width:56px}
  #stage>#coach #raceStats{display:none}
- #stage:has(>#coach:not([hidden])) #tools{bottom:142px}
+ #stage:has(>#coach:not([hidden])) #tools{bottom:171px}
 }
 @media(max-width:540px) and (orientation:portrait){
  #lens{flex-direction:row;top:61px;right:12px;transform:none;padding:3px}
