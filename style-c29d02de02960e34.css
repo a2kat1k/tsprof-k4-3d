@@ -382,3 +382,45 @@ aside>#coach{position:sticky;top:0;z-index:3}
  #lens button{width:28px}
 }
 
+#tgWelcome{width:min(398px,calc(100% - 24px));background:#fff}
+#tgWelcome .celebrate{gap:12px}
+#tgWelcome .celebrate>div:last-child{min-width:0}
+#tgTitle{overflow-wrap:anywhere}
+#tgEmblem{display:grid;place-items:center;width:56px;height:56px;flex:none;border-radius:16px;color:white;background:linear-gradient(140deg,#00534f,#098778)}
+#tgWelcome #tgIntro{font-size:.94rem;line-height:1.45;color:#395362;margin:16px 0}
+#tgLogin{background:#1079b4;color:white;border-color:#0d74ad;box-shadow:0 3px 6px #0758841c}
+#tgLogin:not(:disabled):hover{background:#0a679c}
+#tgWelcome .raceButton{min-height:46px}
+#tgGuest{margin-top:9px}
+#tgGuest:hover{background:#e4f2f0}
+#tgWelcome[data-signed=true] #tgLogin{background:var(--teal);border-color:var(--teal)}
+#tgWelcome[data-signed=true] #tgLogin svg{display:none}
+#tgWelcome[data-signed=true] #tgGuest{border-color:transparent;background:white;color:#4d6070}
+#tgWelcome[data-signed=true] #tgGuest:hover{background:#f0f5f7}
+#tgWelcome #tgPrivacy{padding-top:13px;border-top:1px solid var(--border);margin:16px 0 0;font-size:.8rem;line-height:1.45}
+#tgWelcome #tgStatus{margin:12px 0 0;line-height:1.4;color:var(--teal)}
+#tgWelcome #tgStatus[data-error=true]{color:#a1391a}
+#tgManage{display:flex;align-items:center;gap:8px;margin:10px 0 0;padding:8px 10px;min-height:40px;width:100%;border-radius:10px;background:#edf6fb;color:#0a6295;font-size:.84rem;text-align:left;line-height:1.35}
+#tgManage:hover{background:#e0eff7}
+#tgManage::after{content:"";flex:none;width:6px;height:6px;transform:rotate(45deg);border-top:1.6px solid;border-right:1.6px solid;margin:0 4px 0 auto}
+#tgManage span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#tgManage[data-signed=true]{background:#e8f6f2;color:var(--teal)}
+#tgManage[data-signed=true]:hover{background:#ddf0eb}
+.tgAvatar{position:relative;display:inline-grid;place-items:center;vertical-align:middle;width:26px;height:26px;flex:none;background:#dceefa;color:#115678;font-weight:680;font-style:normal;font-size:.69rem;line-height:1;letter-spacing:-.025em;border-radius:50%}
+.tgAvatar img{width:100%;height:100%;border-radius:50%;object-fit:cover;position:absolute;inset:0}
+.tgAvatar svg{position:absolute;right:-2px;bottom:-1px;width:14px;height:14px;padding:2px;color:white;background:#1079b4;border-radius:50%;box-shadow:0 0 0 1.4px white}
+.rankRows>div>span>.tgAvatar{margin:1px 7px 2px 0}
+#playerLabel .tgAvatar{margin-right:8px}
+#player[readonly]{background:#edf6fb;color:#154e6f;text-overflow:ellipsis}
+#topThree .tgAvatar{width:22px;height:22px;font-size:.61rem}
+#topThree .tgAvatar svg{width:12px;height:12px}
+#tgEmblem .tgAvatar{width:56px;height:56px;font-size:1.16rem}
+#tgWelcome[data-signed=true] #tgEmblem{background:transparent}
+#tgEmblem .tgAvatar svg{width:20px;height:20px;padding:3px}
+@media(max-height:460px){
+ #tgWelcome{padding-block:14px}
+ #tgWelcome #tgIntro{margin:10px 0;font-size:.88rem}
+ #tgWelcome #tgPrivacy{margin-top:10px;padding-top:9px}
+ #tgWelcome .raceButton{min-height:40px;padding-block:8px}
+}
+
