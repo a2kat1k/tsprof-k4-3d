@@ -388,8 +388,10 @@ aside>#coach{position:sticky;top:0;z-index:3}
 #tgTitle{overflow-wrap:anywhere}
 #tgEmblem{display:grid;place-items:center;width:56px;height:56px;flex:none;border-radius:16px;color:white;background:linear-gradient(140deg,#00534f,#098778)}
 #tgWelcome #tgIntro{font-size:.94rem;line-height:1.45;color:#395362;margin:16px 0}
-#tgLogin{background:#1079b4;color:white;border-color:#0d74ad;box-shadow:0 3px 6px #0758841c}
-#tgLogin:not(:disabled):hover{background:#0a679c}
+#tgLogin,#tgLaunch{background:#1079b4;color:white;border-color:#0d74ad;box-shadow:0 3px 6px #0758841c;text-decoration:none}
+#tgLogin:not(:disabled):hover,#tgLaunch:hover{background:#0a679c}
+#tgLaunch:not([hidden])+#tgLogin{margin-top:8px;color:#145e86;background:#f1f7fa;border-color:#c8dfe9;box-shadow:none}
+#tgLaunch:not([hidden])+#tgLogin svg{display:none}
 #tgWelcome .raceButton{min-height:46px}
 #tgGuest{margin-top:9px}
 #tgGuest:hover{background:#e4f2f0}
